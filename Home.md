@@ -12,6 +12,8 @@
 
 All python software should be tested with different versions of python, because pypy2 seems to have quite huge advantage over python2 in terms of running carbon-writer and carbon-relay.
 
+Also we should try to identify bottlenecks - like try to graph a lot of stats about graphite servers and graphite stack itself. That may help authors to optimize their solution.
+
 # Methodology
 TBD
 
