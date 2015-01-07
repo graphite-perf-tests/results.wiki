@@ -17,5 +17,12 @@ Also we should try to identify bottlenecks - like try to graph a lot of stats ab
 # Methodology
 TBD
 
+Some ideas:
+* Use my https://github.com/Civil/graphite_perf_test_go to generate graphite's load (it should be modified to use statsd to send stats to graphite, and maybe modified to include some scripts that will produce nice gnuplot-friendly output)
+* For graphite-api testing - yandex-tank - also need to investigate how to plot it in a nice way.
+* For all the tasks there should be several different tests - linear increasing load until setup breaks and constant load (at least, maybe we should include constant load with peaks)
+* All tests should be repeated several times (maybe it's good idea to repeat each step for, let's say, 10 times for start, and get mean value + stddev in gnuplot results).
+* Test methodology should be as documented as possible, so everybody will be able to repeat it on their hardware if they want to.
+
 # Test environment
 TBD
