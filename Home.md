@@ -24,5 +24,7 @@ Some ideas:
 * All tests should be repeated several times (maybe it's good idea to repeat each step for, let's say, 10 times for start, and get mean value + stddev in gnuplot results).
 * Test methodology should be as documented as possible, so everybody will be able to repeat it on their hardware if they want to.
 
+We should decide what to monitor on the graphite server system and with what precision (1s is of course would be very nice). It should be at least basic metrics: CPU, Memory, disk I/O (iops, bytes/s), disk space usage. Also it can be nice to have data for some stuff like detailed memory usage (from /proc/PID/status), context switched (global + by process), IRQs, etc.
+
 # Test environment
 TBD
