@@ -15,7 +15,7 @@ All python software should be tested with different versions of python, because 
 Also we should try to identify bottlenecks - like try to graph a lot of stats about graphite servers and graphite stack itself. That may help authors to optimize their solution.
 
 # Methodology
-TBD
+***WIP***
 
 One of the main ideas is to try to analyze real-world situations and determine load patter for them and then, to determine how much load will each setup be able to handle.
 
@@ -27,6 +27,8 @@ One of the main ideas is to try to analyze real-world situations and determine l
  Load is mixed read + write. Though read queries are simple but almost constant. It should emulate setup where we have nagios/icinga that do some simple queries for pretty recent data. From time to time there also should be some more or less complex queries for long periods of the data (emulating the load of the sysadmin that looks on some dashboards).
 3. Some medium-small company load.
  Load is still mixed read + write. Though there should be something like 10-20RPS to graphite-api on read. Both regular from nagios/icinga and complex with a lot of functions, etc. Idea behind this is to emulate load where you not only need to check the data from time to time, but you also collect some complex stats about applications you run and you need to do some complex queries from time to time, like sumSeries(*.metric200.*) for 200 hosts and 100 metrics, and so on. And developers usually looks for such graphs from time to time.
+
+1-3 should run graphite on a single machine (we are thinking that we are quite limited in resources, and such companies will use some average hardware or virtual machines).
 
 TBD about the larger setups. Something like clustering?
 
