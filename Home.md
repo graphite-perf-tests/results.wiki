@@ -42,4 +42,6 @@ TBD about the larger setups. Something like clustering?
 We should decide what to monitor on the graphite server system and with what precision (1s is of course would be very nice, but that can be too heavy). It should be at least basic metrics: CPU, Memory, disk I/O (iops, bytes/s), disk space usage. Also it can be nice to have data for some stuff like detailed memory usage (from /proc/PID/status), context switched (global + by process), IRQs, etc.
 
 # Test environment
-TBD
+For some basic tests and to test some of the setups, I'll use my notebook (i7-4710HQ, 16GB Ram, dedicated crucial m550 512GB (50% overprovisioning), 1GBit Atheros-Quallcomm E220x as a network card) as a graphite server and jetson tk1 (4x Cortex A15, 2.3GHz, 2GB Ram, 1GBit PCIe r8169-based network card). For more complex setups I'll need better HW.
+
+***TBD***
