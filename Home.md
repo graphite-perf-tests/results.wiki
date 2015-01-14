@@ -17,7 +17,20 @@ Also we should try to identify bottlenecks - like try to graph a lot of stats ab
 # Methodology
 TBD
 
-Some ideas:
+One of the main ideas is to try to analyze real-world situations and determine load patter for them and then, to determine how much load will each setup be able to handle.
+
+## List of the situations
+
+1. Performance testing environment
+ Load is mostly write-only. At most one client with several not that complex graphs. Idea behind this, that during performance tests we need to collect as much data as possible, but we usually need to overview only few metrics, like CPU load, RAM usage, load.
+2. Day to day sysadmin environment.
+ Load is mixed read + write. Though read queries are simple but almost constant. It should emulate setup where we have nagios/icinga that do some simple queries for pretty recent data. From time to time there also should be some more or less complex queries for long periods of the data (emulating the load of the sysadmin that looks on some dashboards).
+3. Some medium-small company load.
+ Load is still mixed read + write. Though there should be something like 10-20RPS to graphite-api on read. Both regular from nagios/icinga and complex with a lot of functions, etc. Idea behind this is to emulate load where you not only need to check the data from time to time, but you also collect some complex stats about applications you run and you need to do some complex queries from time to time, like sumSeries(*.metric200.*) for 200 hosts and 100 metrics, and so on. And developers usually looks for such graphs from time to time.
+
+TBD about the larger setups. Something like clustering?
+
+## Some ideas
 * Use my https://github.com/Civil/graphite_perf_test_go to generate graphite's load (it should be modified to use statsd to send stats to graphite, and maybe modified to include some scripts that will produce nice gnuplot-friendly output)
 * For graphite-api testing - yandex-tank - also need to investigate how to plot it in a nice way.
 * For all the tasks there should be several different tests - linear increasing load until setup breaks and constant load (at least, maybe we should include constant load with peaks)
