@@ -35,13 +35,14 @@ TBD about the larger setups. Something like clustering?
 ## Some ideas
 * Use my https://github.com/Civil/graphite_perf_test_go to generate graphite's load (it should be modified to use statsd to send stats to graphite, and maybe modified to include some scripts that will produce nice gnuplot-friendly output)
 * For graphite-api testing - yandex-tank - also need to investigate how to plot it in a nice way.
-* For all the tasks there should be several different tests - linear increasing load until setup breaks and constant load (at least, maybe we should include constant load with peaks)
+* For all the tasks there should be several different tests - linear increasing load (read, write, read + write) until setup breaks and constant load (at least, maybe we should include constant load with peaks).
 * All tests should be repeated several times (maybe it's good idea to repeat each step for, let's say, 10 times for start, and get mean value + stddev in gnuplot results).
 * Test methodology should be as documented as possible, so everybody will be able to repeat it on their hardware if they want to.
+* We should have scripts to start load with required parameters/patterns and we also should have some sort of OS image with everything installed so people will be able to reproduce what we've done.
 
 We should decide what to monitor on the graphite server system and with what precision (1s is of course would be very nice, but that can be too heavy). It should be at least basic metrics: CPU, Memory, disk I/O (iops, bytes/s), disk space usage. Also it can be nice to have data for some stuff like detailed memory usage (from /proc/PID/status), context switched (global + by process), IRQs, etc.
 
 # Test environment
-For some basic tests and to test some of the setups, I'll use my notebook (i7-4710HQ, 16GB Ram, dedicated crucial m550 512GB (50% overprovisioning), 1GBit Atheros-Quallcomm E220x as a network card) as a graphite server and jetson tk1 (4x Cortex A15, 2.3GHz, 2GB Ram, 1GBit PCIe r8169-based network card). For more complex setups I'll need better HW.
+For some basic tests and to test some of the setups, I'll use my notebook (i7-4710HQ, 16GB Ram, dedicated crucial m550 512GB (50% overprovisioning), 1GBit Atheros-Quallcomm E220x as a network card) as a graphite server and jetson tk1 (4x Cortex A15, 2.3GHz, 2GB Ram, 1GBit PCIe r8169-based network card). For more complex setups I'll need better HW. "graphite-server" should be more or less equivalent for cheap servers that you can find with different hostings.
 
 ***TBD***
