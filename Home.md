@@ -10,7 +10,9 @@
 * Single server and Clustering support. How solution will scale, etc.
 * Different types of load - for example paranoid collectd-based setup may use only one TCP connection for sending the data, and that will make haproxy useless.
 
-All python software should be tested with different versions of python, because pypy2 seems to have quite huge advantage over python2 in terms of running carbon-writer and carbon-relay.
+In fact relay shouldn't be a problem for graphite installation, so basic idea is to find one that is fastest, after that we should use only one relay for all other setups (if it's needed by setup itself, e.x. one-server influxdb can work without any relays at all). We should do that before testing backends.
+
+All python software should be tested with different versions of python, because pypy2 seems to have quite huge advantage over python2 in terms of running carbon-writer and carbon-relay. Maybe it's worth to test http://nuitka.net/ (but I think that it's not worth to spend too much time for that).
 
 Also we should try to identify bottlenecks - like try to graph a lot of stats about graphite servers and graphite stack itself. That may help authors to optimize their solution.
 
@@ -44,5 +46,7 @@ We should decide what to monitor on the graphite server system and with what pre
 
 # Test environment
 For some basic tests and to test some of the setups, I'll use my notebook (i7-4710HQ, 16GB Ram, dedicated crucial m550 512GB (50% overprovisioning), 1GBit Atheros-Quallcomm E220x as a network card) as a graphite server and jetson tk1 (4x Cortex A15, 2.3GHz, 2GB Ram, 1GBit PCIe r8169-based network card). For more complex setups I'll need better HW. "graphite-server" should be more or less equivalent for cheap servers that you can find with different hostings.
+
+TODO: Maybe it's not good idea to use Jetson as a load generator. I've got old notebook, maybe it'll be a bit better for that, but I don't remember whether it have 1 gbit lan or not.
 
 ***TBD***
