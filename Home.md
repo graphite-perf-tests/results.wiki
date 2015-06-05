@@ -12,7 +12,7 @@
 
 In fact relay shouldn't be a problem for graphite installation, so basic idea is to find one that is fastest, after that we should use only one relay for all other setups (if it's needed by setup itself, e.x. one-server influxdb can work without any relays at all). We should do that before testing backends.
 
-All python software should be tested with different versions of python, because pypy2 seems to have quite huge advantage over python2 in terms of running carbon-writer and carbon-relay. Maybe it's worth to test http://nuitka.net/ (but I think that it's not worth to spend too much time for that).
+All python software should be tested with different versions of python, because pypy2 seems to have quite huge advantage over python2 in terms of running carbon-writer and carbon-relay. Maybe it's worth to test http://nuitka.net/ (but I think that it's not worth to spend too much time for that). Also maybe it'll be worth to test http://numba.pydata.org/
 
 Also we should try to identify bottlenecks - like try to graph a lot of stats about graphite servers and graphite stack itself. That may help authors to optimize their solution.
 
